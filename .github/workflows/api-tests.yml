@@ -1,0 +1,63 @@
+name: API tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes e gerar relatório
+        run: npm run test:api
+
+      - name: Preparar diretório do Pages
+        if: always()
+        run: |
+          mkdir -p site
+          if [ -f reports/api-report.html ]; then
+            cp reports/api-report.html site/index.html
+          else
+            echo "<h1>Relatório não gerado</h1><p>Consulte os logs da execução no GitHub Actions.</p>" > site/index.html
+          fi
+
+      - name: Enviar artefato do Pages
+        if: always()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publicar relatório
+        id: deployment
+        uses: actions/deploy-pages@v4

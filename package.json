@@ -1,0 +1,24 @@
+{
+  "name": "apitest-restfulbooker",
+  "version": "1.0.0",
+  "description": "Projeto de automação de testes de API com Postman e Newman.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:api": "newman run postman/RestFulBooker-Test.postman_collection.json --reporters cli,htmlextra --reporter-htmlextra-export reports/api-report.html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HitaloPatricioAraujo/ApiTest-RestfulBooker.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/HitaloPatricioAraujo/ApiTest-RestfulBooker/issues"
+  },
+  "homepage": "https://github.com/HitaloPatricioAraujo/ApiTest-RestfulBooker#readme",
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

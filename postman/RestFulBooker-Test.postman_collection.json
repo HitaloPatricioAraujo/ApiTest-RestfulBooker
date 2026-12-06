@@ -1,0 +1,623 @@
+{
+  "info": {
+    "_postman_id": "bdbc1ee5-6a19-4b8b-bd29-1a3ded24e5e2",
+    "name": "RestFulBooker-Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47943855"
+  },
+  "item": [
+    {
+      "name": "Auth-Test",
+      "item": [
+        {
+          "name": "Auth-InvalidCredentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let res = pm.response.json();",
+                  "pm.test(\"Flag bad credentials\", function () {",
+                  "   pm.expect(res.reason).to.eql(\"Bad credentials\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\" : \"test\",\n    \"password\" : \"fakecredentials123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}auth",
+              "host": [
+                "{{URL}}auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Auth-ValidCredentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let res = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\",res.token);",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Token is not empty\", function () {",
+                  "    pm.expect(res.token).to.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\" : \"admin\",\n    \"password\" : \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}auth",
+              "host": [
+                "{{URL}}auth"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Booking-Test",
+      "item": [
+        {
+          "name": "GetBookingId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let res = pm.response.json();",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "   pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Respond with a list of bookings\", function () {",
+                  "    pm.expect(res).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}booking",
+              "host": [
+                "{{URL}}booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateBooking-ObligatoryFieldMissing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is not 200\", function () {",
+                  "    pm.response.to.not.have.status(200);",
+                  "});",
+                  "",
+                  "// Safely attempt to parse the response body if it exists",
+                  "try {",
+                  "    let response = pm.response.json();",
+                  "    pm.collectionVariables.set(\"bookingIDs\", response.bookingid);",
+                  "} catch (e) {",
+                  "    console.log(\"Response body is not JSON or is empty\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"Jon\",\n    \"lastname\": \"Buck\",\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2026-01-01\",\n        \"checkout\": \"2026-12-31\"\n    },\n    \"additionalneeds\": \"Breakfast\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}booking",
+              "host": [
+                "{{URL}}booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateBooking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let response = pm.response.json();",
+                  "pm.collectionVariables.set(\"bookingIDs\",response.bookingid)",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Reservation Data is Right\",function (){",
+                  "    pm.expect(response.bookingid).to.not.be.null;",
+                  "    pm.expect(response.booking.firstname).to.equal(\"Jon\");",
+                  "    pm.expect(response.booking.lastname).to.equal(\"Buck\");",
+                  "    pm.expect(response.booking.totalprice).to.equal(129);",
+                  "    pm.expect(response.booking.depositpaid).to.equal(true);",
+                  "    pm.expect(response.booking.bookingdates.checkin).to.equal(\"2026-01-01\");",
+                  "    pm.expect(response.booking.bookingdates.checkout).to.equal(\"2026-12-30\");",
+                  "    pm.expect(response.booking.additionalneeds).to.equal(\"Breakfast\");",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"Jon\",\n    \"lastname\": \"Buck\",\n    \"totalprice\": 129,\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2026-01-01\",\n        \"checkout\": \"2026-12-30\"\n    },\n    \"additionalneeds\": \"Breakfast\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}booking",
+              "host": [
+                "{{URL}}booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateBooking-Unauthorized",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403 forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"Jon\",\n    \"lastname\": \"Buck\",\n    \"totalprice\": 150,\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2026-01-01\",\n        \"checkout\": \"2027-12-31\"\n    },\n    \"additionalneeds\": \"Breakfast,Bath\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateBooking-Authorized",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let response = pm.response.json();",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Modifications were successful\", function () {",
+                  "    pm.expect(response.firstname).to.equal(\"Jon\");",
+                  "    pm.expect(response.lastname).to.equal(\"Buck\");",
+                  "    pm.expect(response.totalprice).to.equal(150);",
+                  "    pm.expect(response.depositpaid).to.equal(true);",
+                  "    pm.expect(response.bookingdates.checkin).to.equal(\"2026-01-01\");",
+                  "    pm.expect(response.bookingdates.checkout).to.equal(\"2027-12-31\");",
+                  "    pm.expect(response.additionalneeds).to.equal(\"Breakfast,Bath\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"Jon\",\n    \"lastname\": \"Buck\",\n    \"totalprice\": 150,\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2026-01-01\",\n        \"checkout\": \"2027-12-31\"\n    },\n    \"additionalneeds\": \"Breakfast,Bath\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PartialUpdateBooking-Unauthorized",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403 forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"Jane\",\n    \"lastname\": \"Doe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PartialUpdateBooking-Authorized",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let response = pm.response.json();",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Modifications were successful\", function () {",
+                  "    pm.expect(response.firstname).to.equal(\"Jane\");",
+                  "    pm.expect(response.lastname).to.equal(\"Doe\");",
+                  "    pm.expect(response.totalprice).to.equal(150);",
+                  "    pm.expect(response.depositpaid).to.equal(true);",
+                  "    pm.expect(response.bookingdates.checkin).to.equal(\"2026-01-01\");",
+                  "    pm.expect(response.bookingdates.checkout).to.equal(\"2027-12-31\");",
+                  "    pm.expect(response.additionalneeds).to.equal(\"Breakfast,Bath\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"Jane\",\n    \"lastname\": \"Doe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetBooking-InvalidID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 not found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}booking/{{bookingNoID}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingNoID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetBooking-ValidID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let res = pm.response.json();",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"return and booking\", function(){",
+                  "pm.expect(res).to.be.not.null;",
+                  "",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteBooking-Unauthorised",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403 forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteBooking-Authorized",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetBooking-PostDelete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 not found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}booking/{{bookingIDs}}",
+              "host": [
+                "{{URL}}booking"
+              ],
+              "path": [
+                "{{bookingIDs}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ping-Test",
+      "item": [
+        {
+          "name": "HealthCheck",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}ping",
+              "host": [
+                "{{URL}}ping"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "URL",
+      "value": "https://restful-booker.herokuapp.com/"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "bookingNoID",
+      "value": "1000000000"
+    },
+    {
+      "key": "bookingIDs",
+      "value": ""
+    }
+  ]
+}
