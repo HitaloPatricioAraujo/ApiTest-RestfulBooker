@@ -91,6 +91,18 @@
       <td>Acesso negado ou erro esperado</td>
     </tr>
     <tr>
+      <td>PATCH</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Atualizar parcialmente reserva com autenticação</td>
+      <td>Status de sucesso; resposta reflete a atualização</td>
+    </tr>
+    <tr>
+      <td>PATCH</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Atualizar parcialmente reserva sem autenticação</td>
+      <td>Acesso negado ou erro esperado</td>
+    </tr>
+    <tr>
       <td>GET</td>
       <td><code>/booking/{id}</code></td>
       <td>Consultar reserva após atualização</td>
@@ -103,10 +115,22 @@
       <td>Status de exclusão esperado</td>
     </tr>
     <tr>
+      <td>DELETE</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Excluir reserva sem autenticação</td>
+      <td>Acesso negado ou erro esperado</td>
+    </tr>
+    <tr>
       <td>GET</td>
       <td><code>/booking/{id}</code></td>
       <td>Consultar reserva após exclusão</td>
       <td>Resposta de não encontrado</td>
+    </tr>
+    <tr>
+      <td>GET</td>
+      <td><code>/ping</code></td>
+      <td>Verificação de health check</td>
+      <td>Resposta de Criado ping</td>
     </tr>
   </tbody>
 </table>
