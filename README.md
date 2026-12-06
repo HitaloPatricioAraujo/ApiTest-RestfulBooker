@@ -1,35 +1,113 @@
 # ApiTest-RestfulBooker
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div>
   <table>
-    <thead>
-      <tr>
-        <th>Método</th>
-        <th>Endpoint</th>
-        <th>Cenário</th>
-        <th>Resultado a validar</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th>GET</th>
-        <th>/booking</th>
-        <th>Consultar reservas</th>
-        <th>Status de sucesso; corpo com lista de IDs</th>
-      </tr>
-    </tbody>
-    </table>
-			
-			
-GET	/booking/{id}	Consultar ID existente	Status de sucesso; campos e tipos esperados
-GET	/booking/{id}	Consultar ID inexistente	Resposta de não encontrado
-POST /auth	Criar token com credenciais válidas	Token presente na resposta
-POST	/auth	Credenciais inválidas ou ausentes	Resposta de erro; sem token válido
-POST	/booking	Criar reserva com dados válidos	Status de criação; ID e dados da reserva
-POST	/booking	Enviar campo obrigatório ausente ou tipo inválido	Erro ou validação compatível com a API
-PUT	/booking/{id}	Atualizar reserva com autenticação	Status de sucesso; resposta reflete a atualização
-PUT	/booking/{id}	Atualizar sem autenticação	Acesso negado ou erro esperado
-GET	/booking/{id}	Consultar depois de atualizar	Dados atualizados
-DELETE	/booking/{id}	Excluir reserva com autenticação	Status de exclusão esperado
-GET	/booking/{id}	Consultar após exclusão	Não encontrado
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Endpoint</th>
+      <th>Cenário</th>
+      <th>Resultado a validar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GET</td>
+      <td><code>/booking</code></td>
+      <td>Consultar reservas</td>
+      <td>Status de sucesso; corpo da resposta com uma lista de IDs</td>
+    </tr>
+    <tr>
+      <td>GET</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Consultar uma reserva existente</td>
+      <td>Status de sucesso; campos e tipos esperados</td>
+    </tr>
+    <tr>
+      <td>GET</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Consultar uma reserva inexistente</td>
+      <td>Resposta de não encontrado</td>
+    </tr>
+    <tr>
+      <td>POST</td>
+      <td><code>/auth</code></td>
+      <td>Criar token com credenciais válidas</td>
+      <td>Token presente na resposta</td>
+    </tr>
+    <tr>
+      <td>POST</td>
+      <td><code>/auth</code></td>
+      <td>Enviar credenciais inválidas ou ausentes</td>
+      <td>Resposta de erro; nenhum token válido</td>
+    </tr>
+    <tr>
+      <td>POST</td>
+      <td><code>/booking</code></td>
+      <td>Criar reserva com dados válidos</td>
+      <td>Status de criação; ID e dados da reserva na resposta</td>
+    </tr>
+    <tr>
+      <td>POST</td>
+      <td><code>/booking</code></td>
+      <td>Enviar campo obrigatório ausente ou tipo inválido</td>
+      <td>Erro ou validação compatível com a API</td>
+    </tr>
+    <tr>
+      <td>PUT</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Atualizar reserva com autenticação</td>
+      <td>Status de sucesso; resposta reflete a atualização</td>
+    </tr>
+    <tr>
+      <td>PUT</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Atualizar reserva sem autenticação</td>
+      <td>Acesso negado ou erro esperado</td>
+    </tr>
+    <tr>
+      <td>GET</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Consultar reserva após atualização</td>
+      <td>Dados atualizados</td>
+    </tr>
+    <tr>
+      <td>DELETE</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Excluir reserva com autenticação</td>
+      <td>Status de exclusão esperado</td>
+    </tr>
+    <tr>
+      <td>GET</td>
+      <td><code>/booking/{id}</code></td>
+      <td>Consultar reserva após exclusão</td>
+      <td>Resposta de não encontrado</td>
+    </tr>
+  </tbody>
+</table>
 </div>
