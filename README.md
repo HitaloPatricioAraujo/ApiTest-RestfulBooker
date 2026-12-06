@@ -135,7 +135,7 @@ status HTTP, estrutura das respostas, tipos de dados e autorização.
 ## CI e relatório
 
 Os testes são executados a cada push pelo GitHub Actions.
-Relatório: [Ver relatório](LINK_DO_GITHUB_PAGES)
+Relatório: [Ver relatório](https://hitalopatricioaraujo.github.io/ApiTest-RestfulBooker/)
 
 ## Limitações
 
