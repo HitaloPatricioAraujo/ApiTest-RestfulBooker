@@ -1,6 +1,6 @@
 # Testes de API — Restful Booker
 
-![Testes](https://github.com/HitaloPatricioAraujo/ApiTest-RestfulBooker/actions/workflows/.yml/badge.svg)
+![Testes](https://github.com/HitaloPatricioAraujo/ApiTest-RestfulBooker/actions/workflows/api-tests.yml/badge.svg)
 
 Projeto de automação de testes de API com Postman e Newman.
 
