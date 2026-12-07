@@ -1,5 +1,7 @@
 # Testes de API — Restful Booker
 
+[![Testes](URL-DO-BADGE)](https://github.com/HitaloPatricioAraujo/ApiTest-RestfulBooker/actions)
+
 Projeto de automação de testes de API com Postman e Newman.
 
 ## Objetivo
