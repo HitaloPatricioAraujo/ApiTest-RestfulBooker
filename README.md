@@ -146,7 +146,9 @@ status HTTP, estrutura das respostas, tipos de dados e autorização.
 Os testes são executados a cada push pelo GitHub Actions.
 Relatório: [Ver relatório](https://hitalopatricioaraujo.github.io/ApiTest-RestfulBooker/)
 </div>
+
 ## Limitações
+
 <div>
 A API usada é pública e de demonstração; disponibilidade e dados podem variar.
 Os testes não fazem carga nem usam dados pessoais ou credenciais reais.
