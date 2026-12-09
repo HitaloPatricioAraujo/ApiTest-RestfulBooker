@@ -1,21 +1,21 @@
 # Testes de API — Restful Booker
-
+<div>
 ![Testes](https://github.com/HitaloPatricioAraujo/ApiTest-RestfulBooker/actions/workflows/api-tests.yml/badge.svg)
 
 Projeto de automação de testes de API com Postman e Newman.
-
+</div>
 ## Objetivo
-
+<div>
 Validar endpoints de reservas e autenticação, incluindo cenários positivos e negativos,
 status HTTP, estrutura das respostas, tipos de dados e autorização.
-
+</div>
 ## Tecnologias
-
+<div>
 - Postman
 - Newman
 - GitHub Actions
 - GitHub Pages
-
+</div>
 ## Matriz de cenários
 <div>
   <table>
@@ -127,20 +127,21 @@ status HTTP, estrutura das respostas, tipos de dados e autorização.
   </tbody>
 </table>
 </div>
-## Como executar localmente
 
+## Como executar localmente
+<div>
 1. Instale Node.js.
 2. Execute `npm ci`.
 3. Execute `npm run test:api`.
 4. Abra `reports/api-report.html`.
-
+</div>
 ## CI e relatório
-
+<div>
 Os testes são executados a cada push pelo GitHub Actions.
 Relatório: [Ver relatório](https://hitalopatricioaraujo.github.io/ApiTest-RestfulBooker/)
-
+</div>
 ## Limitações
-
+<div>
 A API usada é pública e de demonstração; disponibilidade e dados podem variar.
 Os testes não fazem carga nem usam dados pessoais ou credenciais reais.
-
+</div>
