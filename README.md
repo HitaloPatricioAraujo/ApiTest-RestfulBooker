@@ -135,12 +135,10 @@ status HTTP, estrutura das respostas, tipos de dados e autorização.
 
 ## Como executar localmente
 
-<div>
 1. Instale Node.js.
 2. Execute `npm ci`.
 3. Execute `npm run test:api`.
 4. Abra `reports/api-report.html`.
-</div>
 
 ## CI e relatório
 
